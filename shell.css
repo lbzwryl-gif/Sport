@@ -1,0 +1,229 @@
+/* The signed-in frame: one scroll area, the floating navigation, and the full-screen states. */
+
+:root {
+  /* Lifts the pill above the iPhone home indicator without leaving a large empty band under it. */
+  --nav-bottom: max(10px, calc(var(--safe-bottom) - 8px));
+  --nav-space: calc(var(--nav-h) + var(--nav-bottom) + 36px);
+}
+
+.shell {
+  position: relative;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.shell__scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Every tab screen sits in the same centred column. */
+.screen {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: calc(var(--safe-top) + 16px) var(--gutter) var(--nav-space);
+}
+
+.route-fallback {
+  min-height: 60vh;
+}
+
+/* ---------- Floating navigation ---------- */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 0;
+  bottom: var(--nav-bottom);
+  width: min(calc(100% - 2 * var(--gutter)), calc(var(--max-w) - 2 * var(--gutter)));
+  height: var(--nav-h);
+  margin-inline: auto;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 0 0 1px var(--glass-edge) inset,
+    0 18px 50px rgba(0, 0, 0, 0.6);
+}
+
+.bottom-nav__list {
+  display: flex;
+  height: 100%;
+  padding: 6px 4px;
+}
+
+.bottom-nav__cell {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow var(--t-med) var(--ease);
+}
+
+.bottom-nav__cell[data-active] {
+  flex-grow: 1.6;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  border-radius: 999px;
+  color: var(--ink-2);
+  transition: color var(--t-fast);
+}
+
+.nav-item:active {
+  color: var(--ink-0);
+}
+
+.nav-item[aria-current='page'] {
+  color: var(--emerald);
+}
+
+.nav-item__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink-0);
+}
+
+/* The glow under the current tab: the one place the navigation is luminous. */
+.nav-item[aria-current='page']::after {
+  content: '';
+  width: 16px;
+  height: 3px;
+  margin-top: 2px;
+  border-radius: 2px;
+  background: var(--emerald);
+  box-shadow: 0 0 12px 2px rgba(42, 217, 161, 0.7);
+}
+
+/* On very narrow screens the names no longer fit: keep them for assistive technology only. */
+@media (max-width: 359px) {
+  .nav-item__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .bottom-nav__cell[data-active] {
+    flex-grow: 1.15;
+  }
+}
+
+/* ---------- Full-screen states ---------- */
+
+.splash,
+.fatal {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-4);
+  height: 100%;
+  height: 100dvh;
+  padding: var(--s-8) var(--gutter);
+  text-align: center;
+}
+
+.splash .wordmark {
+  color: var(--emerald);
+}
+
+.fatal__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--g2);
+  box-shadow: 0 0 0 1px var(--hair-strong) inset;
+  color: var(--ink-1);
+}
+
+.fatal__title {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.fatal__text {
+  max-width: 34ch;
+  margin-bottom: var(--s-2);
+  line-height: 1.55;
+  color: var(--ink-1);
+}
+
+/* ---------- Tabs that are not built yet ---------- */
+
+.preview {
+  margin-top: var(--s-6);
+}
+
+.preview__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--s-5);
+  border-radius: 18px;
+  background: var(--g2);
+  box-shadow: 0 0 0 1px var(--emerald-line) inset;
+  color: var(--emerald);
+}
+
+.preview__heading {
+  margin-top: var(--s-3);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.preview__sub {
+  margin-top: var(--s-2);
+  line-height: 1.55;
+  color: var(--ink-1);
+}
+
+.preview__list {
+  margin-top: var(--s-4);
+}
+
+.preview__item {
+  display: flex;
+  gap: var(--s-3);
+  align-items: baseline;
+  padding: 13px 0;
+  line-height: 1.45;
+  color: var(--ink-0);
+}
+
+.preview__item + .preview__item {
+  border-top: 1px solid var(--hair);
+}
+
+.preview__bullet {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
+  transform: translateY(-2px);
+}
+
+.preview__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  margin-top: var(--s-6);
+}

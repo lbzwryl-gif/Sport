@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="fb-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74f0cb"/><stop offset="1" stop-color="#138a67"/></linearGradient>
+    <radialGradient id="fb-halo" cx="50%" cy="46%" r="50%"><stop offset="0" stop-color="#2ad9a1" stop-opacity=".30"/><stop offset="1" stop-color="#2ad9a1" stop-opacity="0"/></radialGradient>
+    <mask id="fb-cut"><rect width="64" height="64" fill="#fff"/><path d="M17 38.5h30" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></mask>
+  </defs>
+  <rect width="64" height="64" rx="0" fill="#000"/>
+  <rect width="64" height="64" rx="0" fill="url(#fb-halo)"/>
+  <g transform="translate(32 32) scale(0.8) translate(-32 -32)">
+    <circle cx="32" cy="13" r="6.6" fill="url(#fb-g)"/>
+    <path d="M10.5 28.5c0-3 2.4-5.2 5.4-5.2h32.2c3 0 5.4 2.2 5.4 5.2 0 .8-.2 1.6-.5 2.4L43.6 53.6c-.8 2.4-3 3.9-5.5 3.9H25.9c-2.5 0-4.7-1.5-5.5-3.9L11 30.9c-.3-.8-.5-1.6-.5-2.4z" fill="url(#fb-g)" mask="url(#fb-cut)"/>
+  </g>
+</svg>

@@ -1,0 +1,156 @@
+import { BirthDateField, ChoiceList, DayPicker, NumberField, Segmented, TextField } from '../../design/ui';
+import { ACTIVITY_LEVELS, GOALS, SEXES } from '../../domain/types';
+import { LIMITS, type DraftField } from '../../domain/validation';
+import { he } from '../../i18n/he';
+import { fieldErrorText } from '../../i18n/format';
+import type { DraftApi } from './useProfileDraft';
+import './forms.css';
+
+/** Field groups shared by onboarding and the profile sheets, so a rule is written once. */
+
+const SEX_OPTIONS = SEXES.map((value) => ({ value, label: he.fields[value] }));
+const GOAL_OPTIONS = GOALS.map((value) => ({ value, label: he.goals[value].title, hint: he.goals[value].hint }));
+const ACTIVITY_OPTIONS = ACTIVITY_LEVELS.map((value) => ({
+  value,
+  label: he.activityLevels[value].title,
+  hint: he.activityLevels[value].hint,
+}));
+
+function errorText(api: DraftApi, field: DraftField): string | undefined {
+  const error = api.errors[field];
+  return error ? fieldErrorText(error) : undefined;
+}
+
+/** Name, biological sex and date of birth. */
+export function IdentityFields({ api }: { api: DraftApi }) {
+  return (
+    <div className="form-stack">
+      <TextField
+        label={he.fields.name}
+        placeholder={he.fields.namePlaceholder}
+        value={api.draft.displayName}
+        maxLength={LIMITS.nameMax}
+        autoComplete="given-name"
+        onChange={(value) => api.set('displayName', value)}
+        error={errorText(api, 'displayName')}
+      />
+      <Segmented
+        label={he.fields.sex}
+        hint={he.fields.sexHint}
+        value={api.draft.sex}
+        options={SEX_OPTIONS}
+        onChange={(value) => api.set('sex', value)}
+        error={errorText(api, 'sex')}
+      />
+      <BirthDateField
+        label={he.fields.birthDate}
+        value={api.draft.birthDate}
+        onChange={(value) => api.set('birthDate', value)}
+        error={errorText(api, 'birthDate')}
+      />
+    </div>
+  );
+}
+
+/** Height, and optionally the current weight (onboarding asks for it; the profile sheet does not). */
+export function BodyFields({ api, withWeight }: { api: DraftApi; withWeight?: boolean }) {
+  return (
+    <div className="form-stack">
+      <NumberField
+        label={he.fields.height}
+        unit={he.units.cm}
+        value={api.draft.heightCm}
+        onChange={(value) => api.set('heightCm', value)}
+        error={errorText(api, 'heightCm')}
+      />
+      {withWeight ? (
+        <NumberField
+          label={he.fields.weightNow}
+          unit={he.units.kg}
+          value={api.draft.weightKg}
+          onChange={(value) => api.set('weightKg', value)}
+          error={errorText(api, 'weightKg')}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/** Goal, daily activity and training days per week. */
+export function PlanFields({ api }: { api: DraftApi }) {
+  return (
+    <div className="form-stack">
+      <ChoiceList
+        label={he.fields.goal}
+        value={api.draft.goal}
+        options={GOAL_OPTIONS}
+        onChange={(value) => api.set('goal', value)}
+        error={errorText(api, 'goal')}
+      />
+      <ChoiceList
+        label={he.fields.activity}
+        hint={he.fields.activityHint}
+        value={api.draft.activityLevel}
+        options={ACTIVITY_OPTIONS}
+        onChange={(value) => api.set('activityLevel', value)}
+        error={errorText(api, 'activityLevel')}
+      />
+      <DayPicker
+        label={he.fields.trainingDays}
+        value={api.draft.trainingDays}
+        onChange={(value) => api.set('trainingDays', value)}
+        error={errorText(api, 'trainingDays')}
+      />
+    </div>
+  );
+}
+
+/** The five daily targets. Whole numbers only. */
+export function TargetFields({ api }: { api: DraftApi }) {
+  return (
+    <div className="form-stack">
+      <NumberField
+        integer
+        label={he.fields.calories}
+        unit={he.units.kcal}
+        value={api.draft.calories}
+        onChange={(value) => api.set('calories', value)}
+        error={errorText(api, 'calories')}
+      />
+      <div className="form-grid-3">
+        <NumberField
+          integer
+          label={he.fields.protein}
+          unit={he.units.g}
+          value={api.draft.proteinG}
+          onChange={(value) => api.set('proteinG', value)}
+          error={errorText(api, 'proteinG')}
+        />
+        <NumberField
+          integer
+          label={he.fields.carbs}
+          unit={he.units.g}
+          value={api.draft.carbsG}
+          onChange={(value) => api.set('carbsG', value)}
+          error={errorText(api, 'carbsG')}
+        />
+        <NumberField
+          integer
+          label={he.fields.fat}
+          unit={he.units.g}
+          value={api.draft.fatG}
+          onChange={(value) => api.set('fatG', value)}
+          error={errorText(api, 'fatG')}
+        />
+      </div>
+      <NumberField
+        integer
+        label={he.fields.water}
+        unit={he.units.ml}
+        value={api.draft.waterMl}
+        onChange={(value) => api.set('waterMl', value)}
+        error={errorText(api, 'waterMl')}
+      />
+    </div>
+  );
+}

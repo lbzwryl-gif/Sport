@@ -1,0 +1,35 @@
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* Three short numeric fields side by side (protein, carbs, fat). */
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 359px) {
+  .form-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.targets-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.targets-notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.targets-disclaimer {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}

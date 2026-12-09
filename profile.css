@@ -1,0 +1,51 @@
+/* Profile and settings. */
+
+.profile__back {
+  margin-inline-start: -4px;
+}
+
+.profile__action {
+  margin-top: var(--s-3);
+}
+
+.profile__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.profile__hint {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-1);
+}
+
+/* Lets "#backup" land below the status bar when it scrolls into view. */
+.profile__anchor {
+  scroll-margin-top: calc(var(--safe-top) + 16px);
+}
+
+.about {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.about__name {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+
+.about__version {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.about__text {
+  margin-top: var(--s-4);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-1);
+}

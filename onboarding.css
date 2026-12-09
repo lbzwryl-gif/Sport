@@ -1,0 +1,194 @@
+/* Onboarding: a full-screen flow without the navigation bar. */
+
+.onb {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+}
+
+.onb__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.onb__inner {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding: calc(var(--safe-top) + 12px) var(--gutter) var(--s-8);
+}
+
+.onb__foot {
+  flex: none;
+  padding: var(--s-3) var(--gutter) calc(var(--safe-bottom) + var(--s-4));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), var(--void) 35%);
+}
+
+.onb__foot-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-width: var(--max-w);
+  margin-inline: auto;
+}
+
+/* ---------- Progress ---------- */
+
+.onb__top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: 52px;
+}
+
+.onb__steps {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+}
+
+/* Done steps are quiet gray; only the current step is luminous. */
+.onb__seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--g3);
+  transition: background-color var(--t-med);
+}
+
+.onb__seg[data-state='done'] {
+  background: var(--ink-3);
+}
+
+.onb__seg[data-state='current'] {
+  background: var(--emerald);
+  box-shadow: 0 0 10px 1px rgba(42, 217, 161, 0.6);
+}
+
+.onb__count {
+  flex: none;
+  min-width: 64px;
+  font-size: 13px;
+  text-align: end;
+  color: var(--ink-2);
+}
+
+.onb__step {
+  animation: fade-in 0.3s var(--ease) both;
+}
+
+.onb__head {
+  margin: var(--s-6) 0;
+}
+
+.onb__head .screen-title:focus {
+  outline: none;
+}
+
+.onb__targets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* ---------- Welcome ---------- */
+
+.welcome__hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--s-8) 0 var(--s-6);
+  text-align: center;
+}
+
+/* A soft emerald halo behind the mark: the one decorative light on the screen. */
+.welcome__hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -30px;
+  inset-inline: 0;
+  height: 320px;
+  background: radial-gradient(closest-side, rgba(42, 217, 161, 0.16), transparent 72%);
+}
+
+.welcome__hero .wordmark {
+  margin-top: var(--s-4);
+  color: var(--ink-1);
+}
+
+/* The English lockup climbs from quiet to bright, ending on the brightest line. */
+.lockup {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--s-8);
+  font-size: clamp(24px, 8.6vw, 40px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+}
+
+.lockup__line {
+  display: block;
+  direction: ltr;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.lockup__line:nth-child(2) {
+  color: var(--ink-1);
+}
+
+.lockup__line[data-last] {
+  color: var(--ink-0);
+}
+
+.welcome__tagline {
+  margin-top: var(--s-5);
+  font-size: 17px;
+  color: var(--ink-1);
+}
+
+.welcome__install {
+  margin-top: var(--s-4);
+}
+
+.welcome__install-head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.welcome__install-icon {
+  flex: none;
+  color: var(--emerald);
+}
+
+.welcome__install-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.welcome__install-text {
+  margin: var(--s-2) 0 var(--s-4);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-1);
+}
+
+.welcome__restore {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--s-2);
+}
+
+.onb__inner > .panel:not(.welcome__install) {
+  margin-top: var(--s-2);
+}
